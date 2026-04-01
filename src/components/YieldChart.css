@@ -1,0 +1,215 @@
+/* ─── Section ────────────────────────────────────────────────────────────────── */
+
+.yield-section {
+  padding: 60px 48px 56px;
+  background: #060608;
+  border-top: 1px solid rgba(0, 209, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.yield-section::before {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 300px;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 209, 255, 0.05) 0%,
+    transparent 70%);
+  pointer-events: none;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.yield-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.yield-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yield-eyebrow {
+  font-size: 15px;
+  letter-spacing: 0.28em;
+  color: #00D1FF;
+  opacity: 0.7;
+}
+
+.yield-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #E8EDF5;
+}
+
+.yield-subtitle {
+  font-size: 15px;
+  color: #5A6478;
+}
+
+/* Live badge */
+.yield-live-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(0, 229, 122, 0.25);
+  background: rgba(0, 229, 122, 0.06);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #00E57A;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00E57A;
+  box-shadow: 0 0 6px rgba(0, 229, 122, 0.8);
+  animation: pulse-live 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ─── KPI Bar ────────────────────────────────────────────────────────────────── */
+
+.yield-kpis {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  border: 1px solid rgba(0, 209, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.kpi-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  background: rgba(14, 17, 28, 0.8);
+  transition: background 0.2s;
+}
+
+.kpi-item + .kpi-item {
+  border-left: 1px solid rgba(0, 209, 255, 0.07);
+}
+
+.kpi-item:hover {
+  background: rgba(20, 25, 40, 0.9);
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: #5A6478;
+  letter-spacing: 0.06em;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.kpi-item--blue   .kpi-value { color: #00D1FF; }
+.kpi-item--dim    .kpi-value { color: #E8EDF5; }
+.kpi-item--green  .kpi-value { color: #00E57A; }
+.kpi-item--orange .kpi-value { color: #FF8A00; }
+
+.kpi-delta {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.kpi-delta--up   { color: #00E57A; }
+.kpi-delta--down { color: #FF8A00; }
+.kpi-delta--flat { color: #5A6478; }
+
+/* ─── Chart ──────────────────────────────────────────────────────────────────── */
+
+.chart-wrap {
+  width: 100%;
+  border: 1px solid rgba(0, 209, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(8, 10, 16, 0.9);
+  overflow: hidden;
+  padding: 8px 0 4px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Axis labels */
+.chart-axis-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  fill: #3A4050;
+  letter-spacing: 0.04em;
+}
+
+.chart-target-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  fill: rgba(255, 138, 0, 0.5);
+  letter-spacing: 0.08em;
+}
+
+/* Area */
+.chart-area {
+  /* fill set via SVG attribute */
+}
+
+/* Main line */
+.chart-line {
+  fill: none;
+  stroke: #00D1FF;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#line-glow);
+}
+
+/* Current value dot */
+.chart-dot {
+  fill: #00D1FF;
+  filter: drop-shadow(0 0 6px rgba(0, 209, 255, 0.9));
+}
+
+.chart-dot-ring {
+  fill: none;
+  stroke: rgba(0, 209, 255, 0.35);
+  stroke-width: 1;
+  animation: ring-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { r: 8; opacity: 0.5; }
+  50%       { r: 12; opacity: 0.1; }
+}
+
+/* ─── Caption ────────────────────────────────────────────────────────────────── */
+
+.yield-caption {
+  margin-top: 14px;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: #3A4050;
+  text-align: center;
+}

@@ -1,0 +1,180 @@
+/* ─── Footer Console ─────────────────────────────────────────────────────────── */
+
+.footer-console {
+  position: fixed;
+  bottom: 0;
+  left: 64px;   /* sidebar width */
+  right: 0;
+  height: 130px;               /* رُفع من 110 → 130 لاستيعاب الخطوط الأكبر */
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+
+  background: rgba(6, 7, 14, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0, 209, 255, 0.09);
+  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.7);
+  overflow: hidden;            /* يمنع أي محتوى من الخروج */
+}
+
+/* ─── Sections ───────────────────────────────────────────────────────────────── */
+
+.footer-section {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 18px 10px;
+  gap: 8px;
+  overflow: hidden;
+  min-width: 0;                /* يمنع flex items من تجاوز الحجم */
+}
+
+.footer-section + .footer-section {
+  border-left: 1px solid rgba(0, 209, 255, 0.07);
+}
+
+.footer-section-title {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #5A6478;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── System Health ──────────────────────────────────────────────────────────── */
+
+.footer-health {
+  flex: 0 0 auto;
+  min-width: 280px;
+}
+
+.footer-health-metrics {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: nowrap;           /* لا تداخل — صف واحد دائماً */
+  overflow: hidden;
+}
+
+.health-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.health-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #5A6478;
+  white-space: nowrap;
+}
+
+.health-value {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #E8EDF5;
+  white-space: nowrap;
+}
+
+.health-metric--warning .health-value {
+  color: #FF8A00;
+  text-shadow: 0 0 8px rgba(255, 138, 0, 0.5);
+}
+
+/* ─── Waveform ───────────────────────────────────────────────────────────────── */
+
+.footer-wave {
+  flex: 1;
+  min-width: 200px;
+  max-width: 400px;
+}
+
+.footer-wave-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 52px;
+  display: block;
+}
+
+.wave-label-left,
+.wave-label-right {
+  position: absolute;
+  bottom: -2px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #3A4050;
+  white-space: nowrap;
+}
+
+.wave-label-left  { left: 0; }
+.wave-label-right { right: 0; }
+
+/* ─── Event Log ──────────────────────────────────────────────────────────────── */
+
+.footer-log {
+  flex: 0 0 420px;
+  min-width: 0;
+}
+
+.log-stream {
+  flex: 1;
+  overflow: hidden;            /* نخفي الفائض — لا تمرير، لا تداخل */
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 84px;
+}
+
+.log-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  animation: log-fade-in 0.3s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@keyframes log-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.log-ts {
+  color: #3A4050;
+  flex-shrink: 0;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.log-level {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.log-level--info { color: #00D1FF; }
+.log-level--warn { color: #FF8A00; background: rgba(255, 138, 0, 0.1); }
+
+.log-msg {
+  color: #7A8499;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}

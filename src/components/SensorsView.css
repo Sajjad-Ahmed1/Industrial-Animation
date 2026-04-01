@@ -1,0 +1,327 @@
+/* ─── Layout ─────────────────────────────────────────────────────────────────── */
+
+.sensors-view {
+  padding: 40px 48px 120px;
+  min-height: 100vh;
+  background: #080808;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.sv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sv-eyebrow {
+  font-size: 15px;
+  letter-spacing: 0.28em;
+  color: #A855F7;
+  opacity: 0.7;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.sv-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #E8EDF5;
+}
+
+.sv-sub {
+  font-size: 15px;
+  color: #5A6478;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Alarm summary */
+.sv-alarm-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.sv-alarm-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 12px 20px;
+  background: rgba(12, 14, 22, 0.9);
+}
+
+.sv-alarm-count--active {
+  border-color: rgba(255, 138, 0, 0.4);
+  background: rgba(255, 138, 0, 0.06);
+}
+
+.sv-alarm-n {
+  font-size: 24px;
+  font-weight: 700;
+  color: #5A6478;
+}
+
+.sv-alarm-count--active .sv-alarm-n {
+  color: #FF8A00;
+  text-shadow: 0 0 10px rgba(255, 138, 0, 0.5);
+}
+
+.sv-alarm-label {
+  font-size: 15px;
+  color: #5A6478;
+  letter-spacing: 0.06em;
+}
+
+.sv-online-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: #5A6478;
+}
+
+.sv-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00E57A;
+  box-shadow: 0 0 8px rgba(0, 229, 122, 0.8);
+  animation: sv-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes sv-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ─── Grid ───────────────────────────────────────────────────────────────────── */
+
+.sv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 900px) { .sv-grid { grid-template-columns: 1fr; } }
+
+/* ─── Sensor Card ────────────────────────────────────────────────────────────── */
+
+.sensor-card {
+  background: rgba(10, 12, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.sensor-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.sensor-card--alarm {
+  border-color: rgba(255, 138, 0, 0.25) !important;
+  box-shadow: 0 0 20px rgba(255, 138, 0, 0.06) !important;
+}
+
+/* ─── Card Header ────────────────────────────────────────────────────────────── */
+
+.sc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-id {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.sc-alarm-badge {
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.sc-alarm--high {
+  background: rgba(255, 138, 0, 0.12);
+  border: 1px solid rgba(255, 138, 0, 0.35);
+  color: #FF8A00;
+}
+
+.sc-alarm--low {
+  background: rgba(0, 209, 255, 0.1);
+  border: 1px solid rgba(0, 209, 255, 0.3);
+  color: #00D1FF;
+}
+
+.sc-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sc-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #E8EDF5;
+  line-height: 1.3;
+}
+
+.sc-type {
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: #5A6478;
+}
+
+/* ─── Visual: gauge + sparkline ──────────────────────────────────────────────── */
+
+.sc-visual {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gauge-svg {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+}
+
+.sc-spark-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spark-svg {
+  width: 100%;
+  height: 40px;
+  display: block;
+}
+
+.sc-spark-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #3A4050;
+}
+
+/* ─── Bar ────────────────────────────────────────────────────────────────────── */
+
+.sc-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sc-bar-track {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sc-bar-alarmlo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 209, 255, 0.08);
+}
+
+.sc-bar-alarmhi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 138, 0, 0.08);
+}
+
+.sc-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+
+.sc-bar-sp {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+.sc-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #3A4050;
+}
+
+/* ─── Specs ──────────────────────────────────────────────────────────────────── */
+
+.sc-specs {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sc-spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-size: 15px;
+  gap: 12px;
+}
+
+.sc-spec-row + .sc-spec-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.sc-spec-row:hover { background: rgba(255, 255, 255, 0.02); }
+
+.sc-spec-key { color: #5A6478; }
+.sc-spec-val { color: #A0AABF; letter-spacing: 0.04em; }
+
+/* ─── Location ───────────────────────────────────────────────────────────────── */
+
+.sc-location {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #2A3040;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding-top: 10px;
+}

@@ -1,0 +1,236 @@
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.page-footer {
+  background: #040406;
+  border-top: 1px solid rgba(0, 209, 255, 0.06);
+  /* leave room for fixed FooterConsole */
+  padding-bottom: calc(var(--footer-h) + 16px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background texture */
+.page-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 80px,
+      rgba(0, 209, 255, 0.012) 80px,
+      rgba(0, 209, 255, 0.012) 81px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 80px,
+      rgba(0, 209, 255, 0.008) 80px,
+      rgba(0, 209, 255, 0.008) 81px
+    );
+  pointer-events: none;
+}
+
+/* ─── Top animated line ──────────────────────────────────────────────────────── */
+
+.footer-top-line {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 209, 255, 0.5) 20%,
+    rgba(0, 209, 255, 0.8) 50%,
+    rgba(0, 209, 255, 0.5) 80%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  box-shadow: 0 0 12px rgba(0, 209, 255, 0.3);
+}
+
+/* ─── Inner layout ───────────────────────────────────────────────────────────── */
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding: 56px 48px 48px;
+  position: relative;
+}
+
+@media (max-width: 1000px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .footer-inner { grid-template-columns: 1fr; padding: 40px 24px; }
+}
+
+/* ─── Brand ──────────────────────────────────────────────────────────────────── */
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo-mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(0, 209, 255, 0.5));
+}
+
+.footer-logo-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-company {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #E8EDF5;
+}
+
+.footer-tagline {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: #5A6478;
+}
+
+.footer-desc {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #4A5468;
+  max-width: 340px;
+}
+
+/* Status row */
+.footer-status-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-status-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #5A6478;
+}
+
+.footer-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.footer-status-dot--green {
+  background: #00E57A;
+  box-shadow: 0 0 6px rgba(0, 229, 122, 0.7);
+  animation: footer-dot-pulse 2.5s ease-in-out infinite;
+}
+
+.footer-status-dot--blue {
+  background: #00D1FF;
+  box-shadow: 0 0 6px rgba(0, 209, 255, 0.7);
+}
+
+@keyframes footer-dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ─── Link Columns ───────────────────────────────────────────────────────────── */
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col-heading {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #00D1FF;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.footer-col-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-link {
+  font-size: 12px;
+  color: #4A5468;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: #A0AABF;
+}
+
+/* ─── Bottom Bar ─────────────────────────────────────────────────────────────── */
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-copyright {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #3A4050;
+}
+
+.footer-bottom-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-badge {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #3A4050;
+  border: 1px solid rgba(0, 209, 255, 0.1);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+
+.footer-build {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #2A3040;
+}

@@ -1,0 +1,90 @@
+/* ─── Design Tokens ──────────────────────────────────────────────────────────── */
+
+:root {
+  --obsidian:          #080808;
+  --cyber-blue:        #00D1FF;
+  --cyber-blue-dim:    rgba(0, 209, 255, 0.18);
+  --cyber-blue-glow:   rgba(0, 209, 255, 0.35);
+  --industrial-orange: #FF8A00;
+  --orange-glow:       rgba(255, 138, 0, 0.45);
+  --steel-gray:        #1A1F2E;
+  --text-primary:      #E8EDF5;
+  --text-dim:          #5A6478;
+  --border-subtle:     rgba(0, 209, 255, 0.15);
+  --card-bg:           rgba(26, 31, 46, 0.88);
+  --sidebar-w:         64px;
+  --footer-h:          130px;
+}
+
+/* ─── Global Reset ───────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── Dashboard Layout ───────────────────────────────────────────────────────── */
+
+.dashboard {
+  position: relative;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  /* Offset content from sidebar and footer */
+  padding-left: var(--sidebar-w);
+  padding-bottom: var(--footer-h);
+  min-height: 100vh;
+}
+
+/* ─── Scroll Container & Sticky Viewport ─────────────────────────────────────── */
+/* Override DistillationTowerView.css to account for sidebar/footer offsets      */
+
+.scroll-container {
+  height: 600vh;
+  position: relative;
+}
+
+.sticky-viewport {
+  position: sticky;
+  top: 0;
+  /* Full viewport minus footer console */
+  height: calc(100vh - var(--footer-h));
+  width: 100%;
+  overflow: hidden;
+  background: var(--obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Below-fold content wrapper ─────────────────────────────────────────────── */
+
+.below-fold {
+  position: relative;
+  z-index: 1;
+  background: var(--obsidian);
+
+  /* Fade-in transition edge from tower section */
+  border-top: 1px solid rgba(0, 209, 255, 0.08);
+  box-shadow: 0 -40px 80px rgba(0, 0, 0, 0.8);
+}

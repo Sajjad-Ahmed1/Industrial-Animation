@@ -1,0 +1,214 @@
+/* ─── Backdrop ───────────────────────────────────────────────────────────────── */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* ─── Panel ──────────────────────────────────────────────────────────────────── */
+
+.modal-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 110px;          /* footer console height */
+  width: min(480px, 90vw);
+  z-index: 301;
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(10, 12, 20, 0.97);
+  border-left: 1px solid rgba(0, 209, 255, 0.14);
+  box-shadow: -8px 0 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  flex-shrink: 0;
+}
+
+.modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modal-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00D1FF;
+  box-shadow: 0 0 10px rgba(0, 209, 255, 0.8);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #00D1FF;
+  text-transform: uppercase;
+}
+
+.modal-subtitle {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #5A6478;
+  margin-top: 2px;
+}
+
+.modal-close {
+  background: transparent;
+  border: 1px solid rgba(0, 209, 255, 0.15);
+  color: #5A6478;
+  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  color: #E8EDF5;
+  border-color: rgba(0, 209, 255, 0.4);
+}
+
+/* ─── Divider ────────────────────────────────────────────────────────────────── */
+
+.modal-divider {
+  height: 1px;
+  background: rgba(0, 209, 255, 0.08);
+  flex-shrink: 0;
+}
+
+/* ─── Body ───────────────────────────────────────────────────────────────────── */
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 209, 255, 0.15) transparent;
+}
+
+.modal-body::-webkit-scrollbar        { width: 4px; }
+.modal-body::-webkit-scrollbar-track  { background: transparent; }
+.modal-body::-webkit-scrollbar-thumb  { background: rgba(0, 209, 255, 0.15); border-radius: 2px; }
+
+/* ─── Section ────────────────────────────────────────────────────────────────── */
+
+.modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-section-heading {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #5A6478;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Rows ───────────────────────────────────────────────────────────────────── */
+
+.modal-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.modal-row:hover {
+  background: rgba(0, 209, 255, 0.04);
+}
+
+.modal-row-key {
+  font-size: 11px;
+  color: #7A8499;
+  letter-spacing: 0.04em;
+}
+
+.modal-row-value {
+  font-size: 12px;
+  font-weight: 500;
+  color: #E8EDF5;
+  letter-spacing: 0.05em;
+}
+
+.modal-row--warning .modal-row-value {
+  color: #FF8A00;
+  text-shadow: 0 0 8px rgba(255, 138, 0, 0.45);
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid rgba(0, 209, 255, 0.08);
+}
+
+.modal-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 5px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-btn--secondary {
+  background: transparent;
+  border: 1px solid rgba(0, 209, 255, 0.2);
+  color: #5A6478;
+}
+
+.modal-btn--secondary:hover {
+  border-color: rgba(0, 209, 255, 0.5);
+  color: #E8EDF5;
+}
+
+.modal-btn--primary {
+  background: rgba(0, 209, 255, 0.12);
+  border: 1px solid rgba(0, 209, 255, 0.35);
+  color: #00D1FF;
+  box-shadow: 0 0 16px rgba(0, 209, 255, 0.08);
+}
+
+.modal-btn--primary:hover {
+  background: rgba(0, 209, 255, 0.2);
+  box-shadow: 0 0 24px rgba(0, 209, 255, 0.18);
+}
